@@ -1,0 +1,11 @@
+ uname -m
+
+wget https://github.com/axllent/mailpit/releases/latest/download/mailpit-linux-amd64.tar.gz
+
+tar -xvzf mailpit-linux-amd64.tar.gz
+
+chmod +x mailpit
+
+sudo mv mailpit /usr/local/bin/
+
+mailpit --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025
