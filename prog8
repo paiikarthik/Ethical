@@ -1,0 +1,8 @@
+python3 --version
+ss -ltn | grep -E ":1025|:8025"
+
+mailpit --smtp 127.0.0.1:1027 --listen 127.0.0.1:8025
+
+mkdir -p ~/email-lab
+cd ~/email-lab
+nano local_mail.py
