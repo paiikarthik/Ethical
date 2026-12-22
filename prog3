@@ -1,0 +1,17 @@
+ip addr
+ip route
+arp -a
+ip neigh
+
+Discover live hosts
+Perform host discovery on the authorized lab subnet:
+sudo nmap -sn 192.168.56.0/24
+
+Scan each discovered target for common TCP services:
+sudo nmap -sS -T3 --top-ports 1000 192.168.56.101
+
+5. Service and version enumeration
+For the discovered open ports, run service detection:
+sudo nmap -sV -p 21,22,80,443,3306 192.168.56.101
+To scan every TCP port and detect versions:
+sudo nmap -sS -sV -p- -T3 192.168.56.101
