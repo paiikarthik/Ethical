@@ -1,0 +1,34 @@
+import time
+import urllib.request
+import urllib.error
+URL = "http://127.0.0.1:8000/"
+REQUEST_COUNT = 5
+DELAY_SECONDS = 2
+response_times = []
+errors = 0
+for i in range(REQUEST_COUNT):
+    start = time.perf_counter()
+    try:
+        with urllib.request.urlopen(URL, timeout=3) as response:
+            status = response.status
+            response.read()
+        elapsed = time.perf_counter() - start
+        response_times.append(elapsed)
+        if status >= 400:
+            errors += 1
+        print(f"Request {i + 1}: HTTP {status}, Time {elapsed:.4f}s")
+    except (urllib.error.URLError, TimeoutError) as e:
+        errors += 1
+        print(f"Request {i + 1}: Error - {e}")
+        print("Stopping due to request failure.")
+        break
+    if elapsed > 1.0:
+        print("Unexpected delay. Stopping test.")
+        break
+    if i < REQUEST_COUNT - 1:
+        time.sleep(DELAY_SECONDS)
+if response_times:
+    average = sum(response_times) / len(response_times)
+    print(f"Average response time: {average:.4f}s")
+print(f"Errors: {errors}")
+python3 availability_test.py
