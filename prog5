@@ -1,0 +1,18 @@
+wireshark --version
+sudo apt update
+sudo apt install wireshark -y
+wireshark
+
+Beacon
+Probe request
+Probe response
+Authentication
+Display filter
+wlan.fc.type_subtype == 0x08
+wlan.fc.type_subtype == 0x04
+wlan.fc.type_subtype == 0x05
+wlan.fc.type_subtype == 0x0b
+Association request
+Association response
+wlan.fc.type_subtype == 0x00
+wlan.fc.type_subtype == 0x01
