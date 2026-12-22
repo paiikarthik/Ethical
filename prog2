@@ -1,0 +1,20 @@
+Step 1 — Verify an open port
+From Kali:
+nmap -p 22 192.168.56.102
+
+nmap -p 9999 192.168.56.102
+
+sudo iptables -A INPUT -p tcp --dport 8081 -j DROP
+
+sudo nmap -p 8081 192.168.56.102
+
+sudo nmap -p 22,9999,8081 192.168.56.102
+
+SYN scan
+sudo nmap -sS -p 22,9999,8081 192.168.56.102
+
+
+TCP connect scan
+nmap -sT -p 22,9999,8081 192.168.56.102
+
+sudo iptables -D INPUT -p tcp --dport 8081 -j DROP
