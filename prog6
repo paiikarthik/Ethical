@@ -1,0 +1,9 @@
+mkdir -p ~/availability_lab
+cd ~/availability_lab
+echo "Welcome to MCA Security Lab" > index.html
+python3 -m http.server 8000 --bind 127.0.0.1
+Open a second terminal:
+curl -o /dev/null -s -w "HTTP: %{http_code} Time: %{time_total}s\n" 
+http://127.0.0.1:8000/
+top
+free -h
