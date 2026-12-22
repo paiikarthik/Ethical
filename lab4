@@ -1,0 +1,25 @@
+On an authorized lab host:
+sudo nmap -sS -sV -O --traceroute 192.168.56.101
+
+
+2. Aggressive scan in a lab
+For a single authorized target, an all-in-one scan is:
+sudo nmap -A -T3 192.168.56.101
+
+3. Full TCP-port scan
+Identify services listening on nonstandard ports:
+sudo nmap -sS -sV -p- -T3 192.168.56.101
+
+4.UDP scan
+UDP services are often overlooked but may expose DNS, SNMP, DHCP, NTP, or 
+application-specific services:
+sudo nmap -sU --top-ports 100 -sV 192.168.56.101
+
+5.Targeted service enumeration
+
+sudo nmap -sV --script banner -p 21,22,80,443,3306 192.168.56.101
+
+For HTTP services:
+sudo nmap -p 80,443 --script http-title,http-headers 192.168.56.101
+For TLS configuration review:
+sudo nmap -p 443 --script ssl-cert,ssl-enum-ciphers 192.168.56.101
