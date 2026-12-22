@@ -1,0 +1,9 @@
+ping 192.168.56.102
+sudo nmap -sn 192.168.56.0/24
+nmap 192.168.56.102
+nmap -p 21,22,23,25,80,443 192.168.56.102
+sudo nmap -p- 192.168.56.102
+sudo nmap -sV 192.168.56.102
+sudo nmap -O 192.168.56.102
+sudo nmap -sV -O 192.168.56.102
+sudo nmap -sV --script vuln 192.168.56.102
