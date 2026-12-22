@@ -1,0 +1,28 @@
+python3 --version
+mkdir -p ~/phish-awareness
+cd ~/phish-awareness
+
+nano index.html
+<!doctype html>
+<html>
+<head><title>Awareness Simulation</title></head>
+<body>
+<h2>Security Awareness Simulation</h2>
+<p>This was a training exercise. No credentials were
+requested or collected.</p>
+<ul>
+<li>Check the sender address carefully.</li>
+<li>Be cautious with urgency and unexpected links.</li>
+<li>Verify requests through a trusted channel.</li>
+</ul>
+</body>
+</html>
+
+python3 -m http.server 8081 --bind 127.0.0.1
+
+From: Training Desk <training@example.invalid>
+Subject: Urgent: Confirm today
+This is a classroom simulation. Review this message
+and identify the red flags.
+Training landing page: http://127.0.0.1:8081/
+cat ~/phish-awareness/simulated_email.txt
